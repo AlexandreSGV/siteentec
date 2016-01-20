@@ -20,5 +20,6 @@
 </head>
 <body>
     <?= $this->fetch('content') ?>
+    <p>Here is your name: <b><?= $nome ?></b></p>
 </body>
 </html>

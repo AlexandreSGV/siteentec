@@ -167,11 +167,10 @@ return [
      */
     'EmailTransport' => [
         'default' => [
-            'className' => 'Mail',
+            'className' => 'Smtp',
             // The following keys are used in SMTP transports
-            'host' => 'localhost',
-            'port' => 25,
-            'timeout' => 30,
+            'host' => 'ssl://smtp.gmail.com',
+            'port' => 465,
             'username' => env('ENTEC_SMTP_USERNAME'),
             'password' => env('ENTEC_SMTP_PASSWORD'),
             'client' => null,
