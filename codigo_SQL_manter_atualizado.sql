@@ -3,7 +3,7 @@
 -- http://www.phpmyadmin.net
 --
 -- Host: 127.0.0.1
--- Generation Time: 01-Fev-2016 às 22:03
+-- Generation Time: 22-Fev-2016 às 22:08
 -- Versão do servidor: 5.6.17
 -- PHP Version: 5.5.12
 
@@ -23,6 +23,30 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Estrutura da tabela `atividades`
+--
+
+CREATE TABLE IF NOT EXISTS `atividades` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `tipo` enum('Palestra','Minicurso','Oficina') NOT NULL,
+  `titulo` varchar(100) NOT NULL,
+  `descricao` varchar(5000) NOT NULL,
+  `id_palestrante` int(10) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_atividade_palestrante_id_idx` (`id_palestrante`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=4 ;
+
+--
+-- Extraindo dados da tabela `atividades`
+--
+
+INSERT INTO `atividades` (`id`, `tipo`, `titulo`, `descricao`, `id_palestrante`) VALUES
+(2, 'Palestra', 'zdsadas', 'asdasdads', 0),
+(3, 'Minicurso', 'dsadasdsa', 'adsasdas', 33);
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `palestrantes`
 --
 
@@ -31,33 +55,17 @@ CREATE TABLE IF NOT EXISTS `palestrantes` (
   `perfil` varchar(4000) NOT NULL,
   `foto` varchar(100) NOT NULL,
   `ocupacao` varchar(100) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=20 ;
+  `user_id` int(10) unsigned NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_palestrantes_user_id_idx` (`user_id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=34 ;
 
 --
 -- Extraindo dados da tabela `palestrantes`
 --
 
-INSERT INTO `palestrantes` (`id`, `perfil`, `foto`, `ocupacao`) VALUES
-(1, 'bla bla bla', 'Array', 'sadadasdsadsa'),
-(2, 'adasdsada', 'Array', 'dsadasdsadas'),
-(3, 'asdsadsadasdq', '', '21312312312'),
-(4, 'asdasdasd', '', '123123'),
-(5, '31312', '', '312312'),
-(6, '1231231', '', '312312'),
-(7, '2131231', '', '123123'),
-(8, '312312312', '12312321', '12321321'),
-(9, 'asdasdas', 'bla bla bla', 'dasdas'),
-(10, '123123', '', '23123213'),
-(11, '12321321', 'bla bla bla', '213213'),
-(12, '213213123123', 'eu.gif', '32132131'),
-(13, '321231231', 'IMG_20150826_092640.jpg', '2312321'),
-(14, '3213123', 'IMG_20150925_222215.jpg', '231312'),
-(15, '213213213', '1442762061456.jpg', '12321321'),
-(16, 'sdadsada', '1442762061456.jpg', 'sadasdasdas'),
-(17, '312312321', 'IMG_19700101_231307.jpg', '13123'),
-(18, '1231231', 'IMG_19700101_231307.jpg', '123213'),
-(19, '12312321', '1525256afbe448e9f46.26262321.jpg', '123123');
+INSERT INTO `palestrantes` (`id`, `perfil`, `foto`, `ocupacao`, `user_id`) VALUES
+(33, 'asdasd', 'dasdas', 'adsad', 31);
 
 -- --------------------------------------------------------
 
@@ -93,7 +101,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `username_UNIQUE` (`username`),
   UNIQUE KEY `email_UNIQUE` (`email`),
   UNIQUE KEY `cpf_UNIQUE` (`cpf`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=35 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=37 ;
 
 --
 -- Extraindo dados da tabela `users`
@@ -101,9 +109,19 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 INSERT INTO `users` (`id`, `username`, `password`, `role`, `created`, `modified`, `nome`, `cpf`, `email`, `telefone`, `nascimento`, `sexo`, `cep`, `estado`, `cidade`, `bairro`, `logradouro`, `numero`, `complemento`, `instituicao`, `instrucao`, `activation_code`, `ativo`) VALUES
 (31, 'usuario-27947966075d@example.invalid', 'REMOVIDO', 'admin', '2016-01-26 16:35:50', '2016-01-27 11:47:41', 'andre', '456123', 'usuario-27947966075d@example.invalid', '132', '2004-01-26', 'M', '123', '123', '123', '132', '', '', '', '', 'medio', 'fcf4d3a25d652a48664372146c76fb9d', 1),
-(32, 'usuario-83d48170037a@example.invalid', 'REMOVIDO', 'participante', '2016-02-01 14:51:31', '2016-02-01 14:52:02', 'Alexandre', '132456489', 'usuario-83d48170037a@example.invalid', '32165498', '2004-02-01', 'M', '456789', '123231', '32123', '231231', '', '', '', '', 'tecnico', '99796ca92334325f9d8f8583ec7c9912', 1),
 (33, 'usuario-654d339a2d62@example.invalid', 'REMOVIDO', 'participante', '2016-02-01 18:46:47', NULL, 'jknjknjknkj', '978678', 'usuario-654d339a2d62@example.invalid', '66786876', '2004-02-01', 'F', '12312312', '1231243', '123123', '123124', '', '', '', '', 'medio', 'dbbcb97ec49d98e382d12cb6420d9303', 0),
-(34, 'usuario-9fbb7e9b46d4@example.invalid', 'REMOVIDO', 'participante', '2016-02-01 18:51:23', NULL, '312312', '1231231', 'usuario-9fbb7e9b46d4@example.invalid', '', '2004-02-01', 'M', '12312321', '12312321', '12321321', '21321321', '', '', '', '', 'superior', 'cdb931c2c1df3404f7ef8d091ee7848b', 0);
+(34, 'usuario-9fbb7e9b46d4@example.invalid', 'REMOVIDO', 'participante', '2016-02-01 18:51:23', NULL, '312312', '1231231', 'usuario-9fbb7e9b46d4@example.invalid', '', '2004-02-01', 'M', '12312321', '12312321', '12321321', '21321321', '', '', '', '', 'superior', 'cdb931c2c1df3404f7ef8d091ee7848b', 0),
+(36, 'usuario-83d48170037a@example.invalid', '123', 'participante', '2016-02-22 19:40:58', '2016-02-22 20:32:48', 'Alexandre Strapação Guedes Vianna', '123123123', 'usuario-83d48170037a@example.invalid', '123', '2003-04-28', 'M', '58045550', 'PB', 'João Pessoa', 'Seixas', '123', '123', 'asdasd', 'asdasd', 'tecnico', '03056d3da33a9b17535f9a36e3017477', 1);
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Limitadores para a tabela `palestrantes`
+--
+ALTER TABLE `palestrantes`
+  ADD CONSTRAINT `fk_palestrantes_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
