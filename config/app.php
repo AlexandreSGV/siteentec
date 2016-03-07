@@ -218,7 +218,7 @@ return [
             'password' => env('ENTEC_DB_PASSWORD'),
             'database' => 'etiigarassu',
             'encoding' => 'utf8',
-            'timezone' => 'BRT',
+            'timezone' => 'UTC',
             'cacheMetadata' => true,
             'log' => false,
 
@@ -255,7 +255,7 @@ return [
             'password' => 'secret',
             'database' => 'test_myapp',
             'encoding' => 'utf8',
-            'timezone' => 'BRT',
+            'timezone' => 'UTC',
             'cacheMetadata' => true,
             'quoteIdentifiers' => false,
             'log' => false,
