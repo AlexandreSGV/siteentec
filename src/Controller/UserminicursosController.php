@@ -162,8 +162,8 @@ class UserminicursosController extends AppController
     		$email = new Email('default');
     		$email->from([env('ENTEC_MAIL_FROM', 'no-reply@example.invalid') => 'EnTec 2016'])
     		->emailFormat('html')
-    		// 				->to(strtolower($user['email']))
-    		->to(strtolower('usuario-83d48170037a@example.invalid'))
+    		->to(strtolower($user['email']))
+//     		->to(strtolower('usuario-83d48170037a@example.invalid'))
     		->template('default','certificado_ouvinte_minicurso')
     		->subject('[EnTec 2016] Certificado de Ouvinte de Minicurso')
     		->viewVars(['nome' => $user['nome']])
